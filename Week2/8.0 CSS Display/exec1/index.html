@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Block</title>
+    <style>
+        .Bheader, .BMain, .BSidebar, .BFooter {
+            border: 2px solid black;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-sizing: border-box; 
+        }
+        
+        .Bheader {
+            width: 100%; 
+        }
+
+        .BSidebar {
+            float: right;
+            width: 200px; 
+            height: 300px; 
+        }
+
+        .BMain {
+            overflow: hidden;
+            height: 300px; 
+        }
+
+        .BFooter {
+            clear: both; 
+            width: 100%;
+        }
+        
+        p {
+            color: rgb(0, 0, 0);
+        }
+
+    </style>
+</head>
+<body>
+    <p class="Bheader">Header</p>
+    <p class="BSidebar">Sidebar</p>
+    <p class="BMain">Main content</p>
+    <p class="BFooter">Footer</p>
+</body>
+</html>

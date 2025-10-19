@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Users Management</title>
+  <style>
+    body { font-family: sans-serif; margin: 30px; }
+    .user-item { border: 1px solid #ccc; padding: 10px; margin: 5px 0; }
+    .user-actions button { margin-left: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Users Management</h1>
+  <div id="user-list"></div>
+
+  <h2>Add New User</h2>
+  <form id="user-form">
+    <input type="text" id="name" placeholder="Name" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <button type="submit">Add</button>
+  </form>
+
+  <script>
+    const userList = document.getElementById('user-list');
+    const userForm = document.getElementById('user-form');
+
+    async function fetchUsers() {
+      const response = await fetch('/users');
+      const users = await response.json();
+      userList.innerHTML = '';
+      users.forEach(u => {
+        const div = document.createElement('div');
+        div.classList.add('user-item');
+        div.innerHTML = `
+          <span>${u.name} (${u.email})</span>
+          <div class="user-actions">
+            <button onclick="updateUser(${u.id}, '${u.name}', '${u.email}')">Update</button>
+            <button onclick="deleteUser(${u.id})">Delete</button>
+          </div>`;
+        userList.appendChild(div);
+      });
+    }
+
+    userForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      await fetch('/users/add', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ name, email })
+      });
+      fetchUsers();
+    });
+
+    async function updateUser(id, name, email) {
+      const newName = prompt('New name:', name);
+      const newEmail = prompt('New email:', email);
+      if (newName && newEmail) {
+        await fetch(`/users/update/${id}`, {
+          method: 'PUT',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ name: newName, email: newEmail })
+        });
+        fetchUsers();
+      }
+    }
+
+    async function deleteUser(id) {
+      if (confirm('Delete this user?')) {
+        await fetch(`/users/delete/${id}`, { method: 'DELETE' });
+        fetchUsers();
+      }
+    }
+
+    fetchUsers();
+  </script>
+</body>
+</html>

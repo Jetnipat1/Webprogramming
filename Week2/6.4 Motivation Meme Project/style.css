@@ -1,0 +1,36 @@
+/* 2. Set background black and text white */
+body {
+  background-color: black;
+  color: white;
+  font-family: 'Libre Baskerville', serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* 5. Center the container div */
+.container {
+  width: 50%;
+  margin-left: 25%;
+  text-align: center;
+  margin-top: 100px;
+}
+
+/* 3. Style the image */
+.container img {
+  width: 100%;
+  border: 5px solid white;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/* 6. Make the h1 uppercase */
+.container h1 {
+  text-transform: uppercase;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.container p {
+  font-size: 1.2rem;
+  margin-top: 0;
+}
